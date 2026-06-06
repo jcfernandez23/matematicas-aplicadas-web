@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07111F">
+    <title>Plataforma de Simulación Económica y Abastecimiento</title>
+    <meta name="description" content="Simuladores web para análisis de crisis, abastecimiento, precios y consumo familiar.">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#inicio" aria-label="Ir al inicio">
+                <span class="brand-mark">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 3v18h18"></path>
+                        <path d="M18 17V9"></path>
+                        <path d="M13 17V5"></path>
+                        <path d="M8 17v-3"></path>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <strong>Simulador Analytics</strong>
+                    <small>Contexto Económico Nacional</small>
+                </span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="site-nav" id="siteNav" aria-label="Navegación principal">
+                <a href="#contexto">Contexto</a>
+                <a href="#sim-a">Carburantes</a>
+                <a href="#sim-b">Alimentos</a>
+                <a href="#sim-c">Transporte</a>
+                <a href="#sim-d">Presupuesto</a>
+                <a href="#sim-e">Escasez</a>
+                <a href="#sim-f">Poder Adq.</a>
+                <a href="#casos">Casos Prueba</a>
+            </nav>
+        </div>
+    </header>
+
+   <section class="hero theme-global" id="inicio">
+    <div class="container">
+        <div class="hero-panel glass-panel">
+            <div class="hero-overlay-image">
+                <img src="img/hero-bg.jpg" alt="Vista panorámica de La Paz, Bolivia">
+            </div>
+
+            <div class="hero-content-inner">
+                <div class="hero-badge">Programación Web I • Proyecto Final</div>
+                <h1>Modelos matemáticos para entender la crisis</h1>
+                <p>
+                    Plataforma interactiva que aplica lógica de programación y manipulación del DOM
+                    para simular y visualizar el impacto real del desabastecimiento, la inflación
+                    y los cambios de consumo familiar.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#sim-a" class="btn btn-primary">Iniciar Simulaciones</a>
+                    <a href="#casos" class="btn btn-secondary">Ver datos de prueba</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <main class="main-content">
+        <section class="section" id="contexto">
+            <div class="container">
+                <div class="section-heading text-center">
+                    <span class="section-tag">Objetivo Académico</span>
+                    <h2>Contexto del Desarrollo</h2>
+                    <p class="mx-auto">
+                        Este proyecto traduce escenarios cotidianos de incertidumbre económica en algoritmos calculables,
+                        ofreciendo una perspectiva técnica, objetiva y educativa de la situación actual.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="sim-section theme-alert" id="sim-a">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-tag">Escenario A</span>
+                    <h2>Simulador de Abastecimiento de Carburantes</h2>
+                    <p>Evalúa el agotamiento de reservas en estaciones de servicio.</p>
+                </div>
+
+                <div class="sim-strip">
+                    <span>Entrada validada</span>
+                    <span>Proceso matemático</span>
+                    <span>Resultado visual</span>
+                </div>
+
+                <div class="sim-grid">
+                    <div class="sim-visuals">
+                        <figure class="media-container img-glass">
+                            <img src="img/sim-a-carburantes.jpg" alt="Estación de servicio y surtidores" loading="lazy">
+                            <div class="media-overlay"></div>
+                        </figure>
+                        <div class="info-card glass-panel">
+                            <h3>Lógica Aplicada</h3>
+                            <p>
+                                Compara el ratio de salida frente a la entrada. Si el consumo supera al reabastecimiento,
+                                proyecta matemáticamente el día de colapso.
+                            </p>
+                        </div>
+                    </div>
+
+                    <article class="sim-card glass-panel">
+                        <form id="form-sim-a" novalidate>
+                            <div class="input-row">
+                                <div class="field">
+                                    <label>Reserva Inicial (Litros) <span class="req">*</span></label>
+                                    <input type="number" id="a-reserva" required placeholder="Ej: 10000">
+                                </div>
+                                <div class="field">
+                                    <label>Consumo Diario (Litros) <span class="req">*</span></label>
+                                    <input type="number" id="a-consumo" required placeholder="Ej: 1200">
+                                </div>
+                            </div>
+                            <div class="input-row">
+                                <div class="field">
+                                    <label>Reabastecimiento Diario <span class="req">*</span></label>
+                                    <input type="number" id="a-reabastecimiento" required placeholder="Ej: 300">
+                                </div>
+                                <div class="field">
+                                    <label>Nivel Crítico de Alerta <span class="req">*</span></label>
+                                    <input type="number" id="a-critico" required placeholder="Ej: 2000">
+                                </div>
+                            </div>
+                            <div class="action-bar">
+                                <button type="submit" class="btn btn-primary">Ejecutar Análisis</button>
+                                <button type="reset" class="btn btn-secondary btn-clear">Limpiar</button>
+                            </div>
+                        </form>
+                        <div id="res-sim-a" class="result-box hidden"></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="sim-section theme-amber" id="sim-b">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-tag">Escenario B</span>
+                    <h2>Simulador de Precios de Alimentos</h2>
+                    <p>Calcula el impacto inflacionario directo en el gasto familiar.</p>
+                </div>
+
+                <div class="sim-strip">
+                    <span>Entrada validada</span>
+                    <span>Proceso matemático</span>
+                    <span>Resultado visual</span>
+                </div>
+
+                <div class="sim-grid reverse-layout">
+                    <article class="sim-card glass-panel">
+                        <form id="form-sim-b" novalidate>
+                            <div class="field mb-1">
+                                <label>Nombre del Producto</label>
+                                <input type="text" id="b-producto" placeholder="Ej: Arroz, Papa, Aceite">
+                            </div>
+                            <div class="input-row">
+                                <div class="field">
+                                    <label>Precio Anterior (Bs) <span class="req">*</span></label>
+                                    <input type="number" id="b-precio-ant" step="0.5" required placeholder="Ej: 8">
+                                </div>
+                                <div class="field">
+                                    <label>Precio Actual (Bs) <span class="req">*</span></label>
+                                    <input type="number" id="b-precio-act" step="0.5" required placeholder="Ej: 11">
+                                </div>
+                            </div>
+                            <div class="input-row">
+                                <div class="field">
+                                    <label>Consumo por semana <span class="req">*</span></label>
+                                    <input type="number" id="b-cantidad" required placeholder="Ej: 2.5">
+                                </div>
+                                <div class="field">
+                                    <label>Semanas a proyectar <span class="req">*</span></label>
+                                    <input type="number" id="b-semanas" value="4" required placeholder="Ej: 4">
+                                </div>
+                            </div>
+                            <div class="action-bar">
+                                <button type="submit" class="btn btn-primary">Calcular Gasto</button>
+                                <button type="reset" class="btn btn-secondary btn-clear">Limpiar</button>
+                            </div>
+                        </form>
+                        <div id="res-sim-b" class="result-box hidden"></div>
+                    </article>
+
+                    <div class="sim-visuals">
+                        <figure class="media-container img-glass">
+                            <img src="img/sim-b-alimentos.jpg" alt="Mercado local con alimentos básicos" loading="lazy">
+                            <div class="media-overlay"></div>
+                        </figure>
+                        <div class="info-card glass-panel">
+                            <h3>Variables Financieras</h3>
+                            <p>
+                                Obtiene porcentajes de incremento y diferencias de flujo de efectivo para el hogar
+                                a lo largo de las semanas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sim-section theme-navy" id="sim-c">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-tag">Escenario C</span>
+                    <h2>Simulador de Costo de Transporte</h2>
+                    <p>Estima gastos adicionales por desvíos de rutas o bloqueos.</p>
+                </div>
+
+                <div class="sim-strip">
+                    <span>Entrada validada</span>
+                    <span>Proceso matemático</span>
+                    <span>Resultado visual</span>
+                </div>
+
+                <div class="sim-grid">
+                    <div class="sim-visuals">
+                        <figure class="media-container img-glass">
+                            <img src="img/sim-c-transporte.jpg" alt="Rutas de transporte y logística" loading="lazy">
+                            <div class="media-overlay"></div>
+                        </figure>
+                        <div class="info-card glass-panel">
+                            <h3>Modelo Logístico</h3>
+                            <p>
+                                Compara el costo de la ruta normal frente a la ruta con desvío y estima
+                                la pérdida semanal acumulada.
+                            </p>
+                        </div>
+                    </div>
+
+                    <article class="sim-card glass-panel">
+                        <form id="form-sim-c" novalidate>
+                            <div class="input-row">
+                                <div class="field">
+                                    <label>Distancia Normal (Km) <span class="req">*</span></label>
+                                    <input type="number" id="c-dist-norm" step="0.1" required placeholder="Ej: 10">
+                                </div>
+                                <div class="field">
+                                    <label>Distancia con Desvío (Km) <span class="req">*</span></label>
+                                    <input type="number" id="c-dist-desv" step="0.1" required placeholder="Ej: 16">
+                                </div>
+                            </div>
+                            <div class="input-row">
+                                <div class="field">
+                                    <label>Costo Operativo (Bs/Km) <span class="req">*</span></label>
+                                    <input type="number" id="c-costo-km" step="0.1" required placeholder="Ej: 2">
+                                </div>
+                                <div class="field">
+                                    <label>Viajes a la semana <span class="req">*</span></label>
+                                    <input type="number" id="c-viajes" required placeholder="Ej: 5">
+                                </div>
+                            </div>
+                            <div class="action-bar">
+                                <button type="submit" class="btn btn-primary">Estimar Pérdidas</button>
+                                <button type="reset" class="btn btn-secondary btn-clear">Limpiar</button>
+                            </div>
+                        </form>
+                        <div id="res-sim-c" class="result-box hidden"></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="sim-section theme-green" id="sim-d">
+    <div class="container">
+        <div class="section-heading">
+            <span class="section-tag">Escenario D</span>
+            <h2>Simulador de Presupuesto Familiar</h2>
+            <p>Administrador dinámico para saber si el presupuesto alcanza.</p>
+        </div>
+
+        <div class="sim-strip">
+            <span>Entrada validada</span>
+            <span>Proceso matemático</span>
+            <span>Resultado visual</span>
+        </div>
+
+        <div class="sim-grid">
+            <div class="sim-visuals">
+                <figure class="media-container img-glass">
+                    <img src="img/sim-d-presupuesto.jpg" alt="Planificación de compras y presupuesto familiar" loading="lazy">
+                    <div class="media-overlay"></div>
+                </figure>
+                <div class="info-card glass-panel">
+                    <h3>Control de Canasta</h3>
+                    <p>
+                        Permite agregar varios productos, calcular subtotales y determinar si el presupuesto
+                        cubre la compra o entra en déficit.
+                    </p>
+                </div>
+            </div>
+
+            <article class="sim-card glass-panel">
+                <div class="flex-header">
+                    <div class="field" style="max-width: 300px;">
+                        <label style="font-size: 1.1rem;">Presupuesto Total (Bs) <span class="req">*</span></label>
+                        <input type="number" id="d-presupuesto" required placeholder="Ej: 500" style="font-size: 1.2rem; font-weight: bold; color: var(--sim-prim);">
+                    </div>
+                </div>
+
+                <div class="table-wrap mt-2">
+                    <table class="academic-table" id="tabla-compras">
+                        <thead>
+                            <tr>
+                                <th>Producto / Item</th>
+                                <th>Precio Unit. (Bs)</th>
+                                <th>Cantidad</th>
+                                <th>Subtotal</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="d-tbody"></tbody>
+                    </table>
+                </div>
+
+                <div class="action-bar mt-2">
+                    <button type="button" id="btn-add-row" class="btn btn-secondary">+ Añadir Producto</button>
+                    <button type="button" id="btn-calc-presupuesto" class="btn btn-primary">Evaluar Presupuesto</button>
+                </div>
+
+                <div id="res-sim-d" class="result-box hidden mt-2"></div>
+            </article>
+        </div>
+    </div>
+</section>
+
+        <section class="sim-section theme-purple" id="sim-e">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-tag">Escenario E</span>
+                    <h2>Simulador: Rumores y Compras de Pánico</h2>
+                    <p>Modela el quiebre de stock por picos de demanda irracional.</p>
+                </div>
+
+                <div class="sim-strip">
+                    <span>Entrada validada</span>
+                    <span>Proceso matemático</span>
+                    <span>Resultado visual</span>
+                </div>
+
+                <div class="sim-grid reverse-layout">
+                    <article class="sim-card glass-panel">
+                        <form id="form-sim-e" novalidate>
+                            <div class="input-row">
+                                <div class="field">
+                                    <label>Stock Disponible (Unds) <span class="req">*</span></label>
+                                    <input type="number" id="e-stock" required placeholder="Ej: 120">
+                                </div>
+                                <div class="field">
+                                    <label>Demanda Normal (Unds) <span class="req">*</span></label>
+                                    <input type="number" id="e-demanda" required placeholder="Ej: 100">
+                                </div>
+                            </div>
+                            <div class="field mb-1">
+                                <label>Pánico: Aumento por Rumor (%) <span class="req">*</span></label>
+                                <input type="number" id="e-rumor" required placeholder="Ej: 40">
+                                <small class="input-hint">Porcentaje de alza sobre demanda normal</small>
+                            </div>
+                            <div class="action-bar">
+                                <button type="submit" class="btn btn-primary">Simular Pánico</button>
+                                <button type="reset" class="btn btn-secondary btn-clear">Limpiar</button>
+                            </div>
+                        </form>
+                        <div id="res-sim-e" class="result-box hidden"></div>
+                    </article>
+
+                    <div class="sim-visuals">
+                        <figure class="media-container img-glass">
+                            <img src="img/sim-e-escasez.jpg" alt="Estantes de supermercado vacíos" loading="lazy">
+                            <div class="media-overlay"></div>
+                        </figure>
+                        <div class="info-card glass-panel">
+                            <h3>Efecto de Pánico</h3>
+                            <p>
+                                Cuantifica la presión especulativa sobre el inventario cuando crece la demanda
+                                por rumores de escasez.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sim-section theme-blue" id="sim-f">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-tag">Escenario F</span>
+                    <h2>Simulador de Pérdida de Poder Adquisitivo</h2>
+                    <p>Evalúa salarios fijos frente a inflaciones en la canasta básica.</p>
+                </div>
+
+                <div class="sim-strip">
+                    <span>Entrada validada</span>
+                    <span>Proceso matemático</span>
+                    <span>Resultado visual</span>
+                </div>
+
+                <div class="sim-grid">
+                    <div class="sim-visuals">
+                        <figure class="media-container img-glass">
+                            <img src="img/sim-f-poder-adq.jpg" alt="Análisis financiero y billetes" loading="lazy">
+                            <div class="media-overlay"></div>
+                        </figure>
+                        <div class="info-card glass-panel">
+                            <h3>Poder de Compra</h3>
+                            <p>
+                                Compara ingreso mensual contra el costo de la canasta antes y ahora para
+                                medir la pérdida del poder adquisitivo.
+                            </p>
+                        </div>
+                    </div>
+
+                    <article class="sim-card glass-panel">
+                        <form id="form-sim-f" novalidate>
+                            <div class="field mb-1">
+                                <label>Ingreso Mensual Familiar (Bs) <span class="req">*</span></label>
+                                <input type="number" id="f-ingreso" required placeholder="Ej: 4000">
+                            </div>
+                            <div class="input-row">
+                                <div class="field">
+                                    <label>Costo Canasta Anterior <span class="req">*</span></label>
+                                    <input type="number" id="f-gasto-ant" required placeholder="Ej: 2500">
+                                </div>
+                                <div class="field">
+                                    <label>Costo Canasta Actual <span class="req">*</span></label>
+                                    <input type="number" id="f-gasto-act" required placeholder="Ej: 3200">
+                                </div>
+                            </div>
+                            <div class="action-bar">
+                                <button type="submit" class="btn btn-primary">Evaluar Deflación de Ingreso</button>
+                                <button type="reset" class="btn btn-secondary btn-clear">Limpiar</button>
+                            </div>
+                        </form>
+                        <div id="res-sim-f" class="result-box hidden"></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section bg-darker" id="casos">
+            <div class="container">
+                <div class="section-heading text-center">
+                    <span class="section-tag">Validación de Datos</span>
+                    <h2>Casos de Estudio para Probar</h2>
+                    <p class="mx-auto">
+                        Estos datos de prueba permiten comprobar rápidamente que cada simulador responde con valores
+                        reales, claros y coherentes con el documento del desafío.
+                    </p>
+                </div>
+
+                <div class="case-note glass-panel">
+                    <p>
+                        Los siguientes escenarios están organizados uno por uno y contienen los datos base recomendados
+                        para verificar la salida de cada simulador. Puedes copiarlos exactamente como aparecen o
+                        modificarlos para observar cómo cambian los resultados.
+                    </p>
+                </div>
+
+                <div class="grid-3-cols mt-3">
+                    <div class="info-panel glass-panel">
+                        <h4>Caso 1: Carburantes</h4>
+                        <table class="academic-table compact">
+                            <tbody>
+                                <tr><td>Reserva inicial</td><td>10000 L</td></tr>
+                                <tr><td>Consumo diario</td><td>1200 L</td></tr>
+                                <tr><td>Reabastecimiento</td><td>300 L</td></tr>
+                                <tr><td>Nivel crítico</td><td>2000 L</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="mt-2 text-mute">
+                            Este caso permite comprobar si el modelo estima el agotamiento de reservas, el nivel crítico
+                            y la tendencia de descenso diario.
+                        </p>
+                    </div>
+
+                    <div class="info-panel glass-panel">
+                        <h4>Caso 2: Alimentos</h4>
+                        <table class="academic-table compact">
+                            <tbody>
+                                <tr><td>Producto</td><td>Arroz</td></tr>
+                                <tr><td>Precio anterior</td><td>8 Bs</td></tr>
+                                <tr><td>Precio actual</td><td>11 Bs</td></tr>
+                                <tr><td>Consumo semanal</td><td>2.5</td></tr>
+                                <tr><td>Semanas</td><td>4</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="mt-2 text-mute">
+                            Sirve para validar el impacto inflacionario, el gasto mensual antes y después, y el sobrecosto
+                            acumulado del hogar.
+                        </p>
+                    </div>
+
+                    <div class="info-panel glass-panel">
+                        <h4>Caso 3: Transporte</h4>
+                        <table class="academic-table compact">
+                            <tbody>
+                                <tr><td>Distancia normal</td><td>10 km</td></tr>
+                                <tr><td>Distancia desvío</td><td>16 km</td></tr>
+                                <tr><td>Costo por km</td><td>2 Bs</td></tr>
+                                <tr><td>Viajes/semana</td><td>5</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="mt-2 text-mute">
+                            Permite verificar el incremento de gasto por ruta alterada, la diferencia por viaje y la pérdida
+                            semanal estimada.
+                        </p>
+                    </div>
+
+                    <div class="info-panel glass-panel">
+                        <h4>Caso 4: Presupuesto</h4>
+                        <table class="academic-table compact">
+                            <tbody>
+                                <tr><td>Presupuesto total</td><td>500 Bs</td></tr>
+                                <tr><td>Producto 1</td><td>Leche / 8 Bs / 2</td></tr>
+                                <tr><td>Producto 2</td><td>Pan / 3 Bs / 10</td></tr>
+                                <tr><td>Producto 3</td><td>Aceite / 25 Bs / 1</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="mt-2 text-mute">
+                            Este escenario prueba el cálculo dinámico de subtotales, saldo restante y clasificación del gasto.
+                        </p>
+                    </div>
+
+                    <div class="info-panel glass-panel">
+                        <h4>Caso 5: Rumor de Escasez</h4>
+                        <table class="academic-table compact">
+                            <tbody>
+                                <tr><td>Stock disponible</td><td>120 uds</td></tr>
+                                <tr><td>Demanda normal</td><td>100 uds</td></tr>
+                                <tr><td>Rumor</td><td>40%</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="mt-2 text-mute">
+                            Este caso verifica si el sistema proyecta el aumento de demanda, el stock restante y el riesgo
+                            de ruptura.
+                        </p>
+                    </div>
+
+                    <div class="info-panel glass-panel">
+                        <h4>Caso 6: Poder Adquisitivo</h4>
+                        <table class="academic-table compact">
+                            <tbody>
+                                <tr><td>Ingreso mensual</td><td>4000 Bs</td></tr>
+                                <tr><td>Canasta anterior</td><td>2500 Bs</td></tr>
+                                <tr><td>Canasta actual</td><td>3200 Bs</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="mt-2 text-mute">
+                            Permite evaluar la reducción del margen de ahorro, la pérdida porcentual del ingreso y la
+                            situación de endeudamiento.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="brand-mark sm-mark">SC</div>
+            <p><strong>Desafío Web I - 2026</strong></p>
+            <p class="text-mute">Implementación de Vanilla JS, CSS3 Variables & HTML5 Semántico.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
