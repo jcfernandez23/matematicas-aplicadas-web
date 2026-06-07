@@ -1,9 +1,78 @@
-Este es un archivo README.md profesional y completo, diseñado específicamente para cumplir con los requisitos académicos de tu Proyecto Final de Programación Web I.  Puedes copiar este contenido, pegarlo en un archivo llamado README.md dentro de la carpeta raíz de tu proyecto y completar los campos que están entre corchetes [ ].Simulador Web: Contexto Económico y CrisisEste proyecto es una plataforma interactiva desarrollada como el Proyecto Final para la materia de Programación Web I. El objetivo principal es representar, calcular y visualizar problemas reales del contexto actual, como el desabastecimiento, la inflación y los cambios en el consumo familiar, mediante el uso de modelos matemáticos sencillos y herramientas de desarrollo web.  🚀 Características principalesSimulación Interactiva: Permite al usuario ingresar datos reales y obtener resultados dinámicos mediante cálculos matemáticos.  Diseño Responsivo: Interfaz adaptada para visualizarse correctamente en computadoras, tablets y celulares.  Manipulación del DOM: Actualización de resultados en pantalla en tiempo real sin necesidad de recargar la página.  Casos de Estudio: Sección dedicada para comprobar el funcionamiento del simulador con datos predefinidos.  🛠 Tecnologías utilizadasEl proyecto fue construido siguiendo las mejores prácticas de desarrollo web:  HTML5: Estructura semántica del contenido.  CSS3: Estilos personalizados, paleta de colores coherente y diseño responsivo.  JavaScript (ES6+): Lógica de negocio, validaciones y manipulación del DOM.  📂 Estructura del proyectoEl código está organizado de la siguiente manera:  
-proyecto-web-crisis/
-├── index.html          # Estructura principal de la página
+# Plataforma de Simulación Económica y Abastecimiento
+
+Proyecto web interactivo desarrollado como **Proyecto Final de Programación Web I**.  
+La aplicación simula escenarios reales relacionados con abastecimiento, precios, transporte, presupuesto familiar, escasez y pérdida del poder adquisitivo, utilizando **HTML5**, **CSS3** y **JavaScript Vanilla**.
+
+## Descripción
+
+Este sitio web presenta una serie de simuladores académicos que permiten analizar situaciones económicas cotidianas mediante formularios, cálculos automáticos y resultados dinámicos en pantalla.
+
+La plataforma fue diseñada con una apariencia profesional, responsiva y moderna, enfocada en la presentación visual, la claridad de los datos y la interacción directa con el usuario.
+
+## Objetivo general
+
+Desarrollar una página web interactiva que resuelva problemáticas reales del contexto económico mediante simulaciones matemáticas y lógica de programación en el navegador.
+
+## Características principales
+
+- Diseño responsivo para escritorio, tablet y celular.
+- Interfaz moderna con secciones bien diferenciadas.
+- Uso de formularios para ingresar datos.
+- Validación básica de entradas.
+- Cálculos automáticos en JavaScript.
+- Resultados visibles directamente en la página.
+- Sección de casos de estudio para pruebas.
+- Estructura académica y profesional.
+- Uso de imágenes ilustrativas en cada simulador.
+
+## Simuladores incluidos
+
+### 1. Simulador de abastecimiento de carburantes
+Analiza reservas, consumo diario, reabastecimiento y nivel crítico para estimar el agotamiento de combustible.
+
+### 2. Simulador de precios de alimentos
+Calcula el impacto de la variación de precios en el gasto familiar y el presupuesto mensual.
+
+### 3. Simulador de costo de transporte
+Estima el incremento de gasto por desvíos de ruta, bloqueos o aumento en el costo por kilómetro.
+
+### 4. Simulador de presupuesto familiar
+Permite registrar productos comprados, calcular subtotales y verificar si el presupuesto alcanza.
+
+### 5. Simulador de rumores y compras de pánico
+Modela el aumento repentino de demanda por rumores de escasez y su impacto en el stock disponible.
+
+### 6. Simulador de pérdida de poder adquisitivo
+Compara el ingreso familiar frente al costo actual de la canasta básica para medir la pérdida del poder de compra.
+
+## Casos de estudio
+
+El proyecto incluye valores de prueba recomendados para verificar el funcionamiento de cada simulador de manera rápida y organizada.
+
+## Tecnologías utilizadas
+
+- HTML5
+- CSS3
+- JavaScript Vanilla
+- DOM
+- Git
+- GitHub Pages
+
+## Estructura del proyecto
+
+```text
+proyecto-simulacion-economica/
+├── index.html
 ├── css/
-│   └── estilos.css     # Estilos y diseño responsivo
+│   └── estilos.css
 ├── js/
-│   └── script.js       # Lógica del simulador y DOM
-├── img/                # Recursos gráficos e imágenes
-└── README.md           # Documentación del proyecto
+│   └── script.js
+├── img/
+│   ├── hero-bg.jpg
+│   ├── sim-a-carburantes.jpg
+│   ├── sim-b-alimentos.jpg
+│   ├── sim-c-transporte.jpg
+│   ├── sim-d-presupuesto.jpg
+│   ├── sim-e-escasez.jpg
+│   └── sim-f-poder-adq.jpg
+└── README.md
