@@ -1,0 +1,9 @@
+Este es un archivo README.md profesional y completo, diseñado específicamente para cumplir con los requisitos académicos de tu Proyecto Final de Programación Web I.  Puedes copiar este contenido, pegarlo en un archivo llamado README.md dentro de la carpeta raíz de tu proyecto y completar los campos que están entre corchetes [ ].Simulador Web: Contexto Económico y CrisisEste proyecto es una plataforma interactiva desarrollada como el Proyecto Final para la materia de Programación Web I. El objetivo principal es representar, calcular y visualizar problemas reales del contexto actual, como el desabastecimiento, la inflación y los cambios en el consumo familiar, mediante el uso de modelos matemáticos sencillos y herramientas de desarrollo web.  🚀 Características principalesSimulación Interactiva: Permite al usuario ingresar datos reales y obtener resultados dinámicos mediante cálculos matemáticos.  Diseño Responsivo: Interfaz adaptada para visualizarse correctamente en computadoras, tablets y celulares.  Manipulación del DOM: Actualización de resultados en pantalla en tiempo real sin necesidad de recargar la página.  Casos de Estudio: Sección dedicada para comprobar el funcionamiento del simulador con datos predefinidos.  🛠 Tecnologías utilizadasEl proyecto fue construido siguiendo las mejores prácticas de desarrollo web:  HTML5: Estructura semántica del contenido.  CSS3: Estilos personalizados, paleta de colores coherente y diseño responsivo.  JavaScript (ES6+): Lógica de negocio, validaciones y manipulación del DOM.  📂 Estructura del proyectoEl código está organizado de la siguiente manera:  
+proyecto-web-crisis/
+├── index.html          # Estructura principal de la página
+├── css/
+│   └── estilos.css     # Estilos y diseño responsivo
+├── js/
+│   └── script.js       # Lógica del simulador y DOM
+├── img/                # Recursos gráficos e imágenes
+└── README.md           # Documentación del proyecto
